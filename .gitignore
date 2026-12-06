@@ -1,0 +1,36 @@
+# Zależności
+node_modules/
+.pnpm-store/
+dist-ssr
+*.local
+
+# Zbudowane paczki (NestJS, Vite, TypeScript)
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Zmienne środowiskowe (NIGDY nie wrzucaj .env do Gita!)
+.env
+.env.*
+!.env.example
+
+# Logi
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testy i pokrycie kodu
+coverage/
+
+# Edytory i IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
