@@ -95,7 +95,7 @@ Projekt korzysta z **GitHub Spec Kit** skonfigurowanego pod **Google Antigravity
 - **Python 3.11+** (używany przez cross-platformowe skrypty pomocnicze w `.specify/scripts/python/`)
 
 ### Jak tworzyć nową funkcjonalność
-1. Upewnij się, że masz aktualnego `main` (`git checkout main && git pull`).
+1. Upewnij się, że masz aktualnego `develop` (`git checkout develop && git pull`).
 2. Otwórz czat w Google Antigravity i przejdź przez cykl:
    - `/speckit-specify <opis funkcjonalności>` – tworzy branch oraz `specs/<id>-<nazwa>/spec.md` (w 7-osobowym zespole warto podać numer z GitHub Issue, np. `042`, aby uniknąć kolizji numeracji)
    - `/speckit-clarify` – (opcjonalnie) agent dopytuje o niejasności w specyfikacji
