@@ -85,3 +85,26 @@ docker compose down
 # Zatrzymanie usług i usunięcie wolumenów (reset bazy)
 docker compose down -v
 ```
+
+## Spec-Driven Development (Spec Kit + Google Antigravity)
+
+Projekt korzysta z **GitHub Spec Kit** skonfigurowanego pod **Google Antigravity** (`.specify/`, `.agents/skills/`, `AGENTS.md`). Pozostałe osoby w zespole **nie muszą** instalować `specify-cli` lokalnie – wystarczy `git pull`.
+
+### Wymagania dla zespołu (macOS / Windows)
+- **Google Antigravity** (IDE v2.0.0+ lub CLI v1.0.0+)
+- **Python 3.11+** (używany przez cross-platformowe skrypty pomocnicze w `.specify/scripts/python/`)
+
+### Jak tworzyć nową funkcjonalność
+1. Upewnij się, że masz aktualnego `main` (`git checkout main && git pull`).
+2. Otwórz czat w Google Antigravity i przejdź przez cykl:
+   - `/speckit-specify <opis funkcjonalności>` – tworzy branch oraz `specs/<id>-<nazwa>/spec.md` (w 7-osobowym zespole warto podać numer z GitHub Issue, np. `042`, aby uniknąć kolizji numeracji)
+   - `/speckit-clarify` – (opcjonalnie) agent dopytuje o niejasności w specyfikacji
+   - `/speckit-plan` – tworzy plan techniczny `plan.md`
+   - `/speckit-tasks` – generuje listę zadań `tasks.md`
+   - `/speckit-implement` – implementuje kod krok po kroku zgodnie z `tasks.md`
+   - `/speckit-converge` – (opcjonalnie) weryfikuje kompletność wdrożenia względem specyfikacji
+3. Przed otwarciem PR uruchom lokalnie:
+
+```bash
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```
